@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API REST Pokémon</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ API REST Pokémon</h1>
+            <p class="subtitle">Système de gestion de Pokémon avec Express + TypeScript</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="pokemons">Pokémon</button>
+            <button class="tab-btn" data-tab="dresseurs">Dresseurs</button>
+            <button class="tab-btn" data-tab="attaques">Attaques</button>
+            <button class="tab-btn" data-tab="combats">Combats</button>
+        </nav>
+
+        <section id="pokemons" class="tab-content active">
+            <h2>Gestion des Pokémon</h2>
+            
+            <div class="form-container">
+                <h3>Créer un Pokémon</h3>
+                <form id="pokemon-form">
+                    <input type="text" id="pokemon-nom" placeholder="Nom du Pokémon" required>
+                    <input type="number" id="pokemon-life" placeholder="Points de vie" min="1" required>
+                    <button type="submit">Créer</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Ajouter une attaque à un Pokémon</h3>
+                <form id="pokemon-attaque-form">
+                    <select id="pokemon-select-attaque" required></select>
+                    <select id="attaque-select-pokemon" required></select>
+                    <button type="submit">Apprendre l'attaque</button>
+                </form>
+            </div>
+
+            <div class="actions">
+                <button onclick="loadPokemons()" class="btn-primary">Charger les Pokémon</button>
+                <button onclick="loadAttaquesForPokemon()" class="btn-secondary">Charger les attaques</button>
+            </div>
+
+            <div id="pokemon-list" class="card-list"></div>
+        </section>
+
+        <section id="dresseurs" class="tab-content">
+            <h2>Gestion des Dresseurs</h2>
+            
+            <div class="form-container">
+                <h3>Créer un Dresseur</h3>
+                <form id="dresseur-form">
+                    <input type="text" id="dresseur-nom" placeholder="Nom du dresseur" required>
+                    <button type="submit">Créer</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Ajouter un Pokémon à un Dresseur</h3>
+                <form id="dresseur-pokemon-form">
+                    <select id="dresseur-select" required></select>
+                    <select id="pokemon-select-dresseur" required></select>
+                    <button type="submit">Ajouter le Pokémon</button>
+                </form>
+            </div>
+
+            <div class="actions">
+                <button onclick="loadDresseurs()" class="btn-primary">Charger les Dresseurs</button>
+                <button onclick="loadPokemonsForDresseur()" class="btn-secondary">Charger les Pokémon</button>
+            </div>
+
+            <div id="dresseur-list" class="card-list"></div>
+        </section>
+
+        <section id="attaques" class="tab-content">
+            <h2>Gestion des Attaques</h2>
+            
+            <div class="form-container">
+                <h3>Créer une Attaque</h3>
+                <form id="attaque-form">
+                    <input type="text" id="attaque-nom" placeholder="Nom de l'attaque" required>
+                    <input type="number" id="attaque-damage" placeholder="Dégâts" min="1" required>
+                    <input type="number" id="attaque-usage" placeholder="Limite d'usage" min="1" required>
+                    <button type="submit">Créer</button>
+                </form>
+            </div>
+
+            <div class="actions">
+                <button onclick="loadAttaques()" class="btn-primary">Charger les Attaques</button>
+            </div>
+
+            <div id="attaque-list" class="card-list"></div>
+        </section>
+
+        <section id="combats" class="tab-content">
+            <h2>Système de Combat</h2>
+            
+            <div class="form-container">
+                <h3>Défi Aléatoire</h3>
+                <form id="combat-aleatoire-form">
+                    <select id="dresseur1-select" required></select>
+                    <span>VS</span>
+                    <select id="dresseur2-select" required></select>
+                    <button type="submit">Lancer le combat</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Arène 1 - 100 Combats Aléatoires</h3>
+                <form id="arene1-form">
+                    <select id="dresseur1-arene1" required></select>
+                    <span>VS</span>
+                    <select id="dresseur2-arene1" required></select>
+                    <button type="submit">Lancer l'arène</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Défi Déterministe</h3>
+                <form id="combat-deterministe-form">
+                    <select id="dresseur1-deterministe" required></select>
+                    <span>VS</span>
+                    <select id="dresseur2-deterministe" required></select>
+                    <button type="submit">Lancer le combat</button>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h3>Arène 2 - 100 Combats Déterministes</h3>
+                <form id="arene2-form">
+                    <select id="dresseur1-arene2" required></select>
+                    <span>VS</span>
+                    <select id="dresseur2-arene2" required></select>
+                    <button type="submit">Lancer l'arène</button>
+                </form>
+            </div>
+
+            <div class="actions">
+                <button onclick="loadDresseursForCombat()" class="btn-primary">Recharger les Dresseurs</button>
+            </div>
+
+            <div id="combat-result" class="combat-result"></div>
+        </section>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Confirmation</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" onclick="closeModal()">Annuler</button>
+                <button class="btn-modal-confirm" id="modal-confirm-btn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+</body>
+</html>
