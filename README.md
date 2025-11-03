@@ -1,199 +1,141 @@
-# API REST Pokémon - Système de jeu simplifié
+# API REST Pokémon
 
-API REST développée avec **Express.js**, **TypeScript** et **PostgreSQL** pour gérer un système de jeu Pokémon simplifié, inspiré des couleurs Rouge, Vert et Bleu.
+Projet d'API REST pour gérer un système de jeu Pokémon simplifié. Développé avec Express.js, TypeScript et PostgreSQL.
 
-## 📋 Description
+## Description
 
-Ce projet implémente une architecture **MVC (Model-View-Controller)** avec une approche **Programmation Orientée Objet (POO)** pour gérer :
+Ce projet utilise une architecture MVC avec de la programmation orientée objet pour créer un système de gestion de Pokémon. Il permet de gérer des Pokémon, des attaques, des dresseurs et de faire des combats.
 
-- **Pokémon** avec leurs points de vie et attaques
-- **Attaques** avec dégâts et limite d'usage
-- **Dresseurs** avec niveau, expérience et équipe de Pokémon
-- **Système de combat** avec différents modes (aléatoire, déterministe, arènes)
-
-## 🏗️ Architecture
+## Structure du projet
 
 ```
-pokemon-api/
-├── src/
-│   ├── server.ts              # Point d'entrée de l'application
-│   ├── config/
-│   │   ├── database.ts        # Configuration PostgreSQL
-│   │   └── initDatabase.ts    # Script d'initialisation de la BDD
-│   ├── models/                # Modèles POO (couche données)
-│   │   ├── Attaque.ts
-│   │   ├── Pokemon.ts
-│   │   └── Dresseur.ts
-│   ├── controllers/           # Contrôleurs (logique de traitement)
-│   │   ├── attaqueController.ts
-│   │   ├── pokemonController.ts
-│   │   ├── dresseurController.ts
-│   │   └── combatController.ts
-│   ├── services/              # Services métier (logique business en POO)
-│   │   ├── AttaqueService.ts
-│   │   ├── PokemonService.ts
-│   │   ├── DresseurService.ts
-│   │   └── CombatService.ts
-│   ├── routes/                # Définition des routes
-│   │   ├── attaqueRoutes.ts
-│   │   ├── pokemonRoutes.ts
-│   │   ├── dresseurRoutes.ts
-│   │   └── combatRoutes.ts
-│   └── middlewares/           # Middlewares personnalisés
-│       └── errorHandler.ts
-├── package.json
-├── tsconfig.json
-└── README.md
+src/
+├── server.ts          # Point d'entrée
+├── config/            # Configuration de la base de données
+├── models/            # Classes pour Attaque, Pokemon, Dresseur
+├── controllers/       # Gestion des requêtes HTTP
+├── services/          # Logique métier
+├── routes/            # Routes de l'API
+├── middlewares/       # Gestion des erreurs
+└── views/             # Templates EJS
+public/
+├── css/               # Styles
+└── js/                # Scripts JavaScript
 ```
 
-## 🚀 Installation
+## Installation
 
-### Prérequis
+### Ce qu'il faut avoir
 
-- **Node.js** (v16 ou supérieur)
-- **PostgreSQL** (v12 ou supérieur)
-- **npm** ou **yarn**
+- Node.js (version 16 ou plus)
+- PostgreSQL (version 12 ou plus)
+- npm
 
-### Étapes d'installation
+### Mise en place
 
-1. **Cloner ou télécharger le projet**
-
-2. **Installer les dépendances**
+1. Installer les dépendances
    ```bash
    npm install
    ```
 
-3. **Configurer la base de données PostgreSQL**
-
-   Créer un fichier `.env` à la racine du projet :
+2. Créer le fichier `.env` à la racine
    ```env
    DB_HOST=localhost
    DB_PORT=5432
    DB_NAME=pokemon_db
    DB_USER=postgres
    DB_PASSWORD=postgres
-   
    PORT=3000
-   NODE_ENV=development
    ```
 
-   Créer la base de données PostgreSQL :
+3. Créer la base de données dans PostgreSQL
    ```sql
    CREATE DATABASE pokemon_db;
    ```
 
-4. **Initialiser la base de données**
+4. Initialiser la base de données
    ```bash
    npm run init-db
    ```
 
-5. **Démarrer le serveur**
-
-   En mode développement (avec hot-reload) :
+5. Lancer le serveur
    ```bash
    npm run dev
    ```
 
-   En mode production :
-   ```bash
-   npm run build
-   npm start
-   ```
+Le serveur sera disponible sur `http://localhost:3000`
 
-Le serveur sera accessible sur `http://localhost:3000`
+## Fonctionnalités
 
-## 📦 Dépendances
+### Attaques
 
-### Production
-- **express** : Framework web
-- **pg** : Client PostgreSQL
-- **dotenv** : Gestion des variables d'environnement
-- **cors** : Support CORS
+- Lister toutes les attaques : `GET /api/attaques`
+- Voir une attaque : `GET /api/attaques/:id`
+- Créer une attaque : `POST /api/attaques`
+- Modifier une attaque : `PUT /api/attaques/:id`
+- Supprimer une attaque : `DELETE /api/attaques/:id`
 
-### Développement
-- **typescript** : Compilateur TypeScript
-- **ts-node-dev** : Exécution TypeScript en mode développement
-- **@types/express**, **@types/node**, **@types/pg**, **@types/cors** : Types TypeScript
+### Pokémon
 
-## 🎯 Fonctionnalités
+- Lister tous les Pokémon : `GET /api/pokemons`
+- Voir un Pokémon : `GET /api/pokemons/:id`
+- Créer un Pokémon : `POST /api/pokemons`
+- Modifier un Pokémon : `PUT /api/pokemons/:id`
+- Supprimer un Pokémon : `DELETE /api/pokemons/:id`
+- Apprendre une attaque : `POST /api/pokemons/:id/attaques`
+- Retirer une attaque : `DELETE /api/pokemons/:id/attaques/:attaqueId`
+- Soigner un Pokémon : `POST /api/pokemons/:id/soigner`
 
-### Gestion des Attaques
+### Dresseurs
 
-- ✅ Lister toutes les attaques : `GET /api/attaques`
-- ✅ Voir une attaque : `GET /api/attaques/:id`
-- ✅ Créer une attaque : `POST /api/attaques`
-- ✅ Modifier une attaque : `PUT /api/attaques/:id`
-- ✅ Supprimer une attaque : `DELETE /api/attaques/:id`
+- Lister tous les dresseurs : `GET /api/dresseurs`
+- Voir un dresseur : `GET /api/dresseurs/:id`
+- Créer un dresseur : `POST /api/dresseurs` (un Pokémon aléatoire est ajouté automatiquement)
+- Modifier un dresseur : `PUT /api/dresseurs/:id`
+- Supprimer un dresseur : `DELETE /api/dresseurs/:id`
+- Ajouter un Pokémon : `POST /api/dresseurs/:id/pokemons`
+- Retirer un Pokémon : `DELETE /api/dresseurs/:id/pokemons/:pokemonId`
+- Soigner tous les Pokémon : `POST /api/dresseurs/:id/soigner`
+- Gagner de l'expérience : `POST /api/dresseurs/:id/experience`
 
-### Gestion des Pokémon
+### Combats
 
-- ✅ Lister tous les Pokémon : `GET /api/pokemons`
-- ✅ Voir un Pokémon : `GET /api/pokemons/:id`
-- ✅ Créer un Pokémon : `POST /api/pokemons`
-- ✅ Modifier un Pokémon : `PUT /api/pokemons/:id`
-- ✅ Supprimer un Pokémon : `DELETE /api/pokemons/:id`
-- ✅ Apprendre une attaque : `POST /api/pokemons/:id/attaques`
-- ✅ Retirer une attaque : `DELETE /api/pokemons/:id/attaques/:attaqueId`
-- ✅ Soigner un Pokémon : `POST /api/pokemons/:id/soigner`
+- Défi aléatoire : `POST /api/combats/defi-aleatoire`
+  - Les deux dresseurs soignent leurs Pokémon
+  - Chacun choisit un Pokémon au hasard
+  - Combat jusqu'à ce qu'un des deux perde tous ses PV (max 10 tours)
 
-### Gestion des Dresseurs
+- Arène 1 : `POST /api/combats/arene1`
+  - 100 combats aléatoires
+  - Le gagnant est celui avec le plus haut niveau (ou expérience si égalité)
 
-- ✅ Lister tous les dresseurs : `GET /api/dresseurs`
-- ✅ Voir un dresseur : `GET /api/dresseurs/:id`
-- ✅ Créer un dresseur : `POST /api/dresseurs`
-- ✅ Modifier un dresseur : `PUT /api/dresseurs/:id`
-- ✅ Supprimer un dresseur : `DELETE /api/dresseurs/:id`
-- ✅ Ajouter un Pokémon : `POST /api/dresseurs/:id/pokemons`
-- ✅ Retirer un Pokémon : `DELETE /api/dresseurs/:id/pokemons/:pokemonId`
-- ✅ Soigner tous les Pokémon (taverne) : `POST /api/dresseurs/:id/soigner`
-- ✅ Gagner de l'expérience : `POST /api/dresseurs/:id/experience`
+- Défi déterministe : `POST /api/combats/defi-deterministe`
+  - Chaque dresseur prend son Pokémon avec le plus de PV
+  - Pas de soin avant le combat
 
-### Système de Combat
+- Arène 2 : `POST /api/combats/arene2`
+  - 100 combats déterministes
+  - S'arrête si un dresseur n'a plus de Pokémon vivants
 
-- ✅ **Défi aléatoire** : `POST /api/combats/defi-aleatoire`
-  - Deux dresseurs soignent leurs Pokémon
-  - Choisissent un Pokémon aléatoire
-  - Combattent jusqu'à ce qu'un des deux perde tous ses PV
+## Programmation orientée objet
 
-- ✅ **Arène 1** : `POST /api/combats/arene1`
-  - 100 combats aléatoires successifs
-  - Le dresseur avec le plus haut niveau (ou expérience en cas d'égalité) gagne
+Le projet utilise des classes pour représenter les entités :
 
-- ✅ **Défi déterministe** : `POST /api/combats/defi-deterministe`
-  - Chaque dresseur choisit son Pokémon avec le plus de PV
-  - Combat sans taverne (pas de soin avant)
+- **Classe Attaque** : gère les dégâts et la limite d'usage
+- **Classe Pokemon** : gère les points de vie et les attaques (max 4)
+- **Classe Dresseur** : gère le niveau, l'expérience et l'équipe de Pokémon
 
-- ✅ **Arène 2** : `POST /api/combats/arene2`
-  - 100 combats déterministes consécutifs
-  - Arrêt si un dresseur perd tous ses Pokémon
+Chaque classe a ses propres méthodes :
+- `pokemon.apprendreAttaque()` : ajoute une attaque (max 4, pas de doublon)
+- `pokemon.seSoigner()` : remet les PV au maximum et réinitialise les attaques
+- `pokemon.attaquer()` : attaque un autre Pokémon avec une attaque aléatoire
+- `dresseur.gagnerExperience()` : augmente l'expérience et monte de niveau si exp >= 10
 
-## 🔍 Concepts POO Démontrés
+Les relations entre les objets sont gérées avec des relations many-to-many dans PostgreSQL :
+- Un Pokémon peut avoir plusieurs attaques (max 4)
+- Un dresseur peut avoir plusieurs Pokémon
 
-### 1. **Classes et Encapsulation**
-
-- **Attaque** : Gère les dégâts, limite d'usage, compteur d'usage
-- **Pokemon** : Gère les PV, attaques (max 4), méthodes de combat
-- **Dresseur** : Gère le niveau, l'expérience, l'équipe de Pokémon
-
-### 2. **Méthodes d'Instance**
-
-- `pokemon.apprendreAttaque(attaque)` : Ajoute une attaque (max 4, sans doublon)
-- `pokemon.seSoigner()` : Restaure les PV et réinitialise les attaques
-- `pokemon.attaquer(cible)` : Attaque aléatoire avec une attaque disponible
-- `dresseur.gagnerExperience(exp)` : Augmente l'expérience et monte de niveau (exp >= 10)
-
-### 3. **Relations entre Objets**
-
-- **Pokémon ↔ Attaques** : Relation many-to-many (un Pokémon peut avoir jusqu'à 4 attaques)
-- **Dresseur ↔ Pokémon** : Relation many-to-many (un dresseur peut avoir plusieurs Pokémon)
-
-### 4. **Logique Métier**
-
-- Services séparés pour chaque entité
-- Gestion des erreurs et validation
-- Transactions implicites via les services
-
-## 📚 Exemples d'utilisation
+## Exemples d'utilisation
 
 ### Créer un dresseur
 
@@ -229,18 +171,7 @@ Content-Type: application/json
 }
 ```
 
-### Apprendre une attaque à un Pokémon
-
-```bash
-POST /api/pokemons/1/attaques
-Content-Type: application/json
-
-{
-  "attaqueId": 1
-}
-```
-
-### Lancer un défi aléatoire
+### Lancer un combat
 
 ```bash
 POST /api/combats/defi-aleatoire
@@ -252,70 +183,28 @@ Content-Type: application/json
 }
 ```
 
-### Réponse d'un combat
+## Scripts disponibles
 
-```json
-{
-  "gagnant": "Sacha",
-  "pokemon1": "Pikachu",
-  "pokemon2": "Bulbasaur",
-  "pvFinal1": 0,
-  "pvFinal2": 25,
-  "tours": 15,
-  "historique": [
-    "⚔️ Combat entre Sacha (Pikachu) et Régis (Bulbasaur)",
-    "🔵 Pikachu: 35/35 PV",
-    "🔴 Bulbasaur: 45/45 PV",
-    "Tour 1: Pikachu utilise Thunder Shock et inflige 40 dégâts à Bulbasaur!",
-    "..."
-  ]
-}
-```
-
-## 🎓 Points d'Apprentissage
-
-Ce projet illustre :
-
-- ✅ Architecture MVC avec TypeScript
-- ✅ Programmation Orientée Objet en TypeScript
-- ✅ Relations many-to-many dans PostgreSQL
-- ✅ Services métier séparés des contrôleurs
-- ✅ Routes RESTful complètes
-- ✅ Gestion des erreurs centralisée
-- ✅ Validation des données
-- ✅ Logique de combat complexe
-
-## 🛠️ Scripts NPM
-
+- `npm run dev` : Lancer en mode développement
 - `npm run build` : Compiler le TypeScript
-- `npm start` : Démarrer le serveur en production
-- `npm run dev` : Démarrer en mode développement (hot-reload)
+- `npm start` : Lancer en mode production
 - `npm run init-db` : Initialiser la base de données
 
-## 📝 Notes
+## Règles importantes
 
-- Les Pokémon peuvent avoir maximum **4 attaques** (pas de doublon)
-- Les attaques ont une **limite d'usage** qui se réinitialise au soin
-- Les dresseurs gagnent un **niveau** quand leur expérience atteint **10**
-- Les combats sont limités à **100 tours** maximum pour éviter les boucles infinies
+- Un Pokémon peut avoir maximum 4 attaques (pas de doublon)
+- Les attaques ont une limite d'usage qui se réinitialise quand on soigne le Pokémon
+- Un dresseur gagne un niveau quand son expérience atteint 10
+- Les combats sont limités à 10 tours maximum
 
-## 🐛 Dépannage
+## Problèmes fréquents
 
-### Erreur de connexion à PostgreSQL
+Si vous avez une erreur de connexion à PostgreSQL :
+- Vérifiez que PostgreSQL est bien démarré
+- Vérifiez les informations dans le fichier `.env`
+- Assurez-vous que la base de données `pokemon_db` existe
 
-Vérifiez que :
-- PostgreSQL est démarré
-- Les informations dans `.env` sont correctes
-- La base de données `pokemon_db` existe
-
-### Erreur lors de l'initialisation de la BDD
-
-Assurez-vous que :
-- PostgreSQL est accessible
-- L'utilisateur a les droits nécessaires
-- Le fichier `.env` est correctement configuré
-
-## 📄 Licence
-
-Ce projet est un exemple éducatif développé dans le cadre d'un cours de développement back-end.
-
+Si l'initialisation de la base de données échoue :
+- Vérifiez que PostgreSQL est accessible
+- Vérifiez que l'utilisateur a les droits nécessaires
+- Vérifiez que le fichier `.env` est bien configuré
